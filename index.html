@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <title>Horizon — Movimento que transforma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Horizon início"><span class="brand-mark">H</span><span>horizon</span></a>
+      <p class="side-label">MENU</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="inicio"><span>⌂</span> Início</button>
+        <button class="nav-link" data-view="registrar"><span>＋</span> Registrar atividade</button>
+        <button class="nav-link" data-view="metas"><span>◎</span> Minhas metas</button>
+        <button class="nav-link" data-view="historico"><span>▤</span> Histórico</button>
+        <button class="nav-link" data-view="perfil"><span>◉</span> Perfil</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><strong>Precisa de ajuda?</strong><p>Veja como aproveitar o Horizon.</p><button class="text-button" data-view="ajuda">Abrir guia →</button></div>
+        <div class="profile"><div class="avatar" id="sidebar-avatar">H</div><div><strong id="sidebar-name">Olá por aqui</strong><small>Seu próximo passo começa aqui.</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">SEU ESPAÇO DE MOVIMENTO</span><h1 id="page-title">Bom dia! 👋</h1></div><div class="date-pill" id="today"></div></header>
+
+      <section class="view active" id="view-inicio">
+        <div class="welcome-card">
+          <div class="welcome-copy"><span class="tag">UM PASSO DE CADA VEZ</span><h2>Seu ritmo.<br><em>Sua evolução.</em></h2><p>Pequenos movimentos hoje constroem grandes conquistas amanhã.</p><button class="primary-btn" data-view="registrar">Registrar atividade <span>↗</span></button></div>
+          <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="runner">🏃</div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">VISÃO GERAL</span><h2>Seu resumo</h2></div><span class="muted" id="week-label">Esta semana</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">↗</span><small>Distância percorrida</small><strong id="week-distance">0,0 <i>km</i></strong><span class="stat-note">Acumulado da semana</span></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><small>Tempo em movimento</small><strong id="week-time">0 <i>min</i></strong><span class="stat-note">Caminhando ou correndo</span></article>
+          <article class="stat-card"><span class="stat-icon">✦</span><small>Atividades concluídas</small><strong id="week-count">0</strong><span class="stat-note">Cada atividade conta</span></article>
+          <article class="stat-card"><span class="stat-icon">♡</span><small>Calorias estimadas</small><strong id="week-calories">0 <i>kcal</i></strong><span class="stat-note">Valor aproximado</span></article>
+        </div>
+        <div class="content-grid chart-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">SEUS ÚLTIMOS 7 DIAS</span><h3>Movimento durante a semana</h3></div><span class="chart-unit">km</span></div><div class="week-chart" id="week-chart" aria-label="Gráfico de distância por dia"></div></article>
+          <article class="panel achievement-panel"><div class="panel-head"><div><span class="eyebrow">NO SEU TEMPO</span><h3>Pequenas conquistas</h3></div><span class="target-icon">✧</span></div><div id="achievement-list" class="achievement-list"></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel goal-panel"><div class="panel-head"><div><span class="eyebrow">CONTINUE AVANÇANDO</span><h3>Meta da semana</h3></div><span class="target-icon">◎</span></div><div class="goal-number"><strong id="goal-progress">0,0 km</strong><span id="goal-target">de 10 km</span></div><div class="progress-track"><div id="goal-bar" class="progress-fill"></div></div><div class="goal-foot"><span id="goal-percent">0% concluído</span><button class="text-button" data-view="metas">Editar meta →</button></div></article>
+          <article class="panel recent-panel"><div class="panel-head"><div><span class="eyebrow">SEU MOVIMENTO</span><h3>Atividade recente</h3></div><button class="text-button" data-view="historico">Ver todas →</button></div><div id="recent-list" class="activity-list"><div class="empty-state">Ainda não há atividades.<br>Que tal registrar a primeira?</div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-registrar">
+        <div class="section-heading"><div><span class="eyebrow">CADA PASSO IMPORTA</span><h2>Registrar atividade</h2><p class="muted">Adicione os dados da sua caminhada ou corrida.</p></div></div>
+        <div class="panel timer-panel">
+          <div><span class="eyebrow">SE QUISER, MARQUE O TEMPO POR AQUI</span><h3 id="timer-display">00:00</h3><p class="muted">Inicie quando começar. Você pode pausar a qualquer momento.</p></div>
+          <div class="timer-actions"><button class="primary-btn" type="button" id="timer-start">Começar</button><button class="secondary-btn" type="button" id="timer-pause" disabled>Pausar</button><button class="text-button" type="button" id="timer-reset">Zerar</button></div>
+        </div>
+        <form class="panel form-panel" id="activity-form">
+          <label>Tipo de atividade</label><div class="choice-row"><label class="choice"><input type="radio" name="kind" value="Caminhada" checked><span>🚶 Caminhada</span></label><label class="choice"><input type="radio" name="kind" value="Corrida"><span>🏃 Corrida</span></label></div>
+          <div class="form-grid"><div class="field"><label for="distance">Distância (km)</label><input id="distance" type="number" min="0.1" max="300" step="0.1" placeholder="Ex.: 3,5" required></div><div class="field"><label for="duration">Duração (minutos)</label><input id="duration" type="number" min="1" max="1440" step="1" placeholder="Ex.: 30" required></div></div>
+          <div class="field"><label for="activity-date">Data da atividade</label><input id="activity-date" type="date" required></div>
+          <button class="primary-btn full-btn" type="submit">Concluir atividade <span>✓</span></button>
+          <p class="form-hint">A distância é informada por você. O cronômetro é opcional.</p>
+        </form>
+      </section>
+
+      <section class="view" id="view-metas">
+        <div class="section-heading"><div><span class="eyebrow">SEU OBJETIVO</span><h2>Minhas metas</h2><p class="muted">Escolha um desafio possível para sua rotina.</p></div></div>
+        <form class="panel form-panel compact-form" id="goal-form"><div class="field"><label for="goal-input">Meta semanal de distância (km)</label><input id="goal-input" type="number" min="1" max="300" step="1" value="10" required></div><button class="primary-btn" type="submit">Salvar meta <span>✓</span></button></form>
+        <div class="panel goal-detail"><span class="eyebrow">PROGRESSO DA SEMANA</span><h3 id="goal-detail-title">0,0 km de 10 km</h3><div class="progress-track"><div id="goal-detail-bar" class="progress-fill"></div></div><p class="muted" id="goal-detail-text">Você está começando. Continue no seu ritmo!</p></div>
+      </section>
+
+      <section class="view" id="view-historico">
+        <div class="section-heading"><div><span class="eyebrow">SUA TRAJETÓRIA</span><h2>Histórico de atividades</h2><p class="muted">Todas as atividades que você registrou.</p></div></div>
+        <div class="panel history-panel"><div id="history-list" class="activity-list"><div class="empty-state">Nenhuma atividade registrada ainda.</div></div></div>
+      </section>
+
+      <section class="view" id="view-perfil">
+        <div class="section-heading"><div><span class="eyebrow">SEU ESPAÇO</span><h2>Seu perfil</h2><p class="muted">Deixe o Horizon com a sua cara.</p></div></div>
+        <form class="panel form-panel" id="profile-form">
+          <div class="profile-intro"><div class="avatar avatar-large" id="profile-avatar">H</div><div><strong id="profile-greeting">Olá!</strong><p class="muted">Essas informações ficam salvas neste navegador.</p></div></div>
+          <div class="field"><label for="profile-name">Como podemos te chamar?</label><input id="profile-name" type="text" maxlength="40" placeholder="Seu nome"></div>
+          <div class="field"><label for="profile-weight">Peso (kg), se quiser informar</label><input id="profile-weight" type="number" min="30" max="250" step="0.1" placeholder="Ex.: 70"></div>
+          <button class="primary-btn full-btn" type="submit">Salvar informações <span>✓</span></button>
+          <p class="form-hint">O peso é opcional e serve apenas para uma estimativa um pouco mais próxima de calorias.</p>
+        </form>
+        <div class="panel profile-note"><span class="eyebrow">SOBRE O HORIZON</span><h3>Movimento que transforma.</h3><p class="muted">O Horizon foi pensado para acompanhar caminhadas e corridas sem complicar. Seus registros ficam guardados localmente no dispositivo.</p></div>
+      </section>
+
+      <section class="view" id="view-ajuda">
+        <div class="section-heading"><div><span class="eyebrow">GUIA RÁPIDO</span><h2>Como usar o Horizon</h2><p class="muted">É simples começar a acompanhar seu movimento.</p></div></div>
+        <div class="help-steps">
+          <article class="panel step-card"><span>01</span><div><h3>Registre sua atividade</h3><p>Abra “Registrar atividade”, escolha caminhada ou corrida e informe distância e duração.</p></div></article>
+          <article class="panel step-card"><span>02</span><div><h3>Defina uma meta</h3><p>Em “Minhas metas”, escolha quantos quilômetros deseja percorrer durante a semana.</p></div></article>
+          <article class="panel step-card"><span>03</span><div><h3>Acompanhe sua evolução</h3><p>Consulte o resumo inicial e o histórico para acompanhar suas atividades.</p></div></article>
+        </div>
+      </section>
+      <footer>HORIZON <span>•</span> Movimento que transforma.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
